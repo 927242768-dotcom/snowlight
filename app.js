@@ -17,10 +17,52 @@
   const toast = find("toast");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let scene;
-  let playingPending = false;
   let giftOpening = false;
   let lastFocus = mainGift;
   let toastTimer;
+
+  music.volume = .75;
+
+  function syncMusic() {
+    musicButton.setAttribute("aria-pressed", String(!music.paused));
+    musicButton.title = music.paused ? "播放音乐" : "暂停音乐";
+  }
+
+  async function playMusic(showError = false) {
+    try {
+      await music.play();
+    } catch (error) {
+      if (showError && error.name !== "AbortError") announce("音乐暂时无法播放");
+    }
+    syncMusic();
+  }
+
+  function startMusicIfPaused() {
+    if (music.paused) playMusic();
+  }
+
+  function stopAutomaticMusic() {
+    document.removeEventListener("click", startMusicIfPaused);
+    document.removeEventListener("WeixinJSBridgeReady", startMusicIfPaused);
+  }
+
+  music.addEventListener("play", syncMusic);
+  music.addEventListener("pause", syncMusic);
+  music.addEventListener("ended", syncMusic);
+  music.addEventListener("playing", stopAutomaticMusic, { once: true });
+  document.addEventListener("WeixinJSBridgeReady", startMusicIfPaused, { once: true });
+  document.addEventListener("click", startMusicIfPaused);
+  musicButton.addEventListener("click", () => {
+    stopAutomaticMusic();
+    music.autoplay = false;
+    if (music.paused) {
+      playMusic(true);
+    } else {
+      music.pause();
+    }
+  });
+  syncMusic();
+  startMusicIfPaused();
 
   try {
     scene = new window.WinterScene(stage, greeting, sceneGift);
@@ -47,30 +89,6 @@
   });
   find("replay").addEventListener("click", () => {
     if (scene) scene.replay();
-  });
-
-  music.volume = .75;
-  const syncMusic = () => {
-    musicButton.setAttribute("aria-pressed", String(!music.paused));
-    musicButton.title = music.paused ? "播放音乐" : "暂停音乐";
-  };
-  music.addEventListener("playing", syncMusic);
-  music.addEventListener("pause", syncMusic);
-  music.addEventListener("ended", syncMusic);
-  musicButton.addEventListener("click", async () => {
-    if (!music.paused) {
-      music.pause();
-    } else if (!playingPending) {
-      playingPending = true;
-      try {
-        await music.play();
-      } catch (error) {
-        if (error.name !== "AbortError") announce("音乐暂时无法播放");
-      } finally {
-        playingPending = false;
-      }
-    }
-    syncMusic();
   });
 
   const isLetterOpen = () => letter.hasAttribute("open");
