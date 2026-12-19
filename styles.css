@@ -6,6 +6,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("./assets/ma-shan-zheng-ending.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -478,13 +486,23 @@ body.has-fallback-letter::before {
 }
 
 .letter-body .letter-signature {
-  margin: 0 0 22px;
+  margin: 0 0 12px;
   color: #966033;
   font-family: "Instrument Serif", Georgia, serif;
   font-size: 2.1rem;
   font-style: italic;
   line-height: 1.12;
   letter-spacing: .01em;
+}
+
+.letter-body .letter-ending {
+  margin: 0 0 20px;
+  color: #803e36;
+  font-family: "Ma Shan Zheng", KaiTi, STKaiti, serif;
+  font-size: clamp(1.85rem, 8.3vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: .08em;
+  animation-delay: .94s !important;
 }
 
 .letter-actions {
