@@ -16,41 +16,98 @@
   const letterStatus = find("letter-status");
   const toast = find("toast");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const musicVolume = .75;
   let scene;
+  let webAudio;
   let giftOpening = false;
   let lastFocus = mainGift;
   let toastTimer;
 
-  music.volume = .75;
+  music.volume = musicVolume;
+
+  function isMusicPlaying() {
+    return webAudio ? webAudio.state === "running" : !music.paused;
+  }
 
   function syncMusic() {
-    musicButton.setAttribute("aria-pressed", String(!music.paused));
-    musicButton.title = music.paused ? "播放音乐" : "暂停音乐";
+    const playing = isMusicPlaying();
+    musicButton.setAttribute("aria-pressed", String(playing));
+    musicButton.title = playing ? "暂停音乐" : "播放音乐";
   }
 
   async function playMusic(showError = false) {
     try {
-      await music.play();
+      if (webAudio) {
+        await webAudio.resume();
+      } else {
+        await music.play();
+      }
     } catch (error) {
       if (showError && error.name !== "AbortError") announce("音乐暂时无法播放");
     }
     syncMusic();
   }
 
+  function shouldStartAutomatically() {
+    return music.autoplay && music.paused;
+  }
+
   function startMusicIfPaused() {
-    if (music.autoplay && music.paused) playMusic();
+    if (shouldStartAutomatically()) playMusic();
   }
 
   function startWeChatMusic() {
     startMusicIfPaused();
     const bridge = window.WeixinJSBridge;
-    if (!music.autoplay || !music.paused || typeof bridge?.invoke !== "function") return;
+    if (!shouldStartAutomatically() || typeof bridge?.invoke !== "function") return;
 
     try {
       // 在微信的原生回调中重新请求播放。
       bridge.invoke("getNetworkType", {}, startMusicIfPaused);
     } catch {
       // 微信接口不可用时，仍可通过页面交互播放。
+    }
+  }
+
+  async function startWebAudioMusic() {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!/MicroMessenger/i.test(navigator.userAgent) || !Context || !shouldStartAutomatically()) return;
+
+    let context;
+    let startupTimer;
+    try {
+      context = new Context();
+      // 浏览器要求手势时，resume 可能一直等待。及时释放未启用的音频引擎。
+      const deadline = new Promise(resolve => { startupTimer = setTimeout(resolve, 1500); });
+      await Promise.race([context.resume(), deadline]);
+      if (context.state !== "running" || !shouldStartAutomatically()) return;
+
+      const response = await fetch(music.src);
+      if (!response.ok) return;
+      const buffer = await context.decodeAudioData(await response.arrayBuffer());
+      if (context.state !== "running" || !shouldStartAutomatically()) return;
+
+      const track = context.createBufferSource();
+      const gain = context.createGain();
+      track.buffer = buffer;
+      track.loop = music.loop;
+      gain.gain.value = musicVolume;
+      track.connect(gain);
+      gain.connect(context.destination);
+      track.start();
+
+      webAudio = context;
+      stopAutomaticMusic();
+      music.pause();
+      context.addEventListener("statechange", syncMusic);
+      syncMusic();
+    } catch {
+      // 原有的播放入口继续处理客户端限制或解码失败。
+    } finally {
+      clearTimeout(startupTimer);
+      if (context && context !== webAudio && context.state !== "closed") {
+        context.close().catch(() => {});
+      }
     }
   }
 
@@ -68,14 +125,17 @@
   document.addEventListener("click", startMusicIfPaused);
   musicButton.addEventListener("click", () => {
     stopAutomaticMusic();
-    if (music.paused) {
+    if (!isMusicPlaying()) {
       playMusic(true);
+    } else if (webAudio) {
+      webAudio.suspend().catch(() => announce("音乐暂时无法暂停"));
     } else {
       music.pause();
     }
   });
   syncMusic();
   startWeChatMusic();
+  startWebAudioMusic();
 
   try {
     scene = new window.WinterScene(stage, greeting, sceneGift);
