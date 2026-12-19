@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111e">
+  <meta name="description" content="星星亮了，雪落下来了。打开圣诞礼物，读一封寄给你的祝福。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="雪夜来信 · 圣诞快乐">
+  <meta property="og:description" content="雪夜里有一棵为你点亮的树，树下有一封给你的信。">
+  <meta property="og:url" content="https://927242768-dotcom.github.io/snowlight/">
+  <meta property="og:image" content="https://927242768-dotcom.github.io/snowlight/assets/share-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>雪夜来信 · 圣诞快乐</title>
+  <link rel="icon" href="./assets/mark.png" type="image/png">
+  <link rel="preload" href="./assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./scene.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="experience" id="experience">
+    <div class="scenery" aria-hidden="true">
+      <canvas id="winter-sky"></canvas>
+      <canvas id="snow-tree"></canvas>
+      <canvas id="winter-lights"></canvas>
+    </div>
+
+    <header class="top-bar" id="top-bar">
+      <div class="brand"><span class="pine-mark" aria-hidden="true"></span>雪夜来信</div>
+      <div class="controls" role="group" aria-label="动效与声音">
+        <button class="round-control" id="replay" type="button" aria-label="重播点灯动画" title="重播">
+          <span class="control-icon replay-icon" aria-hidden="true"></span>
+        </button>
+        <button class="round-control" id="snow" type="button" aria-label="下雪" aria-pressed="true" title="下雪">
+          <span class="control-icon snow-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <button class="round-control music-control" id="music" type="button" aria-label="音乐" aria-pressed="false" title="音乐">
+          <span class="control-icon music-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <button id="scene-gift" class="scene-gift" type="button" aria-label="打开树下的礼物" tabindex="-1"></button>
+
+    <section class="greeting" id="greeting" aria-labelledby="greeting-title">
+      <h1 id="greeting-title" lang="en">Merry Christmas</h1>
+      <p>今夜落下的雪，替我把祝福带给你。</p>
+      <button class="gift-button" id="open-gift" type="button">
+        <span class="envelope-icon" aria-hidden="true"></span>
+        拆开圣诞礼物
+      </button>
+    </section>
+  </main>
+
+  <dialog class="letter-dialog" id="letter" aria-labelledby="letter-title">
+    <article class="letter-paper">
+      <button class="close-letter" id="close-letter" type="button" aria-label="合上信纸">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="letter-seal" aria-hidden="true"><span class="pine-mark"></span></div>
+      <h2 id="letter-title">给正在读信的你</h2>
+      <div class="letter-body">
+        <p>谢谢你，出现在这一年的故事里。</p>
+        <p>接下来的日子，<br>愿你有热茶，有好梦，<br>也有可以说走就走的旅行。</p>
+        <p class="letter-wish">愿你岁岁平安，也闪闪发光。</p>
+        <p class="letter-signature" lang="en">Merry Christmas</p>
+      </div>
+      <div class="letter-actions">
+        <button type="button" class="letter-secondary" id="back-to-snow">返回雪夜</button>
+        <button type="button" class="letter-primary" id="copy-link">复制网页链接</button>
+      </div>
+      <label class="copy-fallback" id="copy-fallback" hidden>
+        长按复制链接
+        <input id="share-url" type="url" readonly aria-label="当前网页链接">
+      </label>
+      <p class="letter-status" id="letter-status" role="status"></p>
+    </article>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+  <audio id="soundtrack" src="./assets/snowlight.mp3" preload="none" loop></audio>
+</body>
+</html>
