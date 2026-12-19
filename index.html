@@ -7,18 +7,17 @@
   <meta name="description" content="星星亮了，雪落下来了。打开圣诞礼物，读一封寄给你的祝福。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="雪夜来信 · 圣诞快乐">
+  <meta property="og:title" content="蔚蔚 · 圣诞快乐">
   <meta property="og:description" content="雪夜里有一棵为你点亮的树，树下有一封给你的信。">
   <meta property="og:url" content="https://927242768-dotcom.github.io/snowlight/">
   <meta property="og:image" content="https://927242768-dotcom.github.io/snowlight/assets/share-card.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>雪夜来信 · 圣诞快乐</title>
+  <title>蔚蔚 · 圣诞快乐</title>
   <link rel="icon" href="./assets/mark.png" type="image/png">
   <link rel="preload" href="./assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/ma-shan-zheng-ending.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script src="./scene.js" defer></script>
-  <script src="./app.js?v=4" defer></script>
+  <script src="./app.js?v=5" defer></script>
 </head>
 <body>
   <main class="experience" id="experience">
@@ -29,7 +28,7 @@
     </div>
 
     <header class="top-bar" id="top-bar">
-      <div class="brand"><span class="pine-mark" aria-hidden="true"></span>雪夜来信</div>
+      <div class="brand"><span class="pine-mark" aria-hidden="true"></span>蔚蔚</div>
       <div class="controls" role="group" aria-label="动效与声音">
         <button class="round-control" id="replay" type="button" aria-label="重播点灯动画" title="重播">
           <span class="control-icon replay-icon" aria-hidden="true"></span>
@@ -37,7 +36,7 @@
         <button class="round-control" id="snow" type="button" aria-label="下雪" aria-pressed="true" title="下雪">
           <span class="control-icon snow-icon" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
-        <button class="round-control music-control" id="music" type="button" aria-label="音乐" aria-pressed="false" title="音乐">
+        <button class="round-control music-control" id="music" type="button" aria-label="音乐" aria-pressed="false" title="播放音乐">
           <span class="control-icon music-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
       </div>
@@ -61,7 +60,7 @@
         <span aria-hidden="true"></span>
       </button>
       <div class="letter-seal" aria-hidden="true"><span class="pine-mark"></span></div>
-      <h2 id="letter-title">给正在读信的你</h2>
+      <h2 id="letter-title">给正在读信的蒋鄣蔚</h2>
       <div class="letter-body">
         <p>谢谢你，出现在这一年的故事里。</p>
         <p>接下来的日子，<br>愿你有热茶，有好梦，<br>也有可以说走就走的旅行。</p>
@@ -70,18 +69,12 @@
         <p class="letter-ending">谢谢你的出现</p>
       </div>
       <div class="letter-actions">
-        <button type="button" class="letter-secondary" id="back-to-snow">返回雪夜</button>
-        <button type="button" class="letter-primary" id="copy-link">复制网页链接</button>
+        <button type="button" id="back-to-snow">返回雪夜</button>
       </div>
-      <label class="copy-fallback" id="copy-fallback" hidden>
-        长按复制链接
-        <input id="share-url" type="url" readonly aria-label="当前网页链接">
-      </label>
-      <p class="letter-status" id="letter-status" role="status"></p>
     </article>
   </dialog>
 
   <p class="toast" id="toast" role="status" hidden></p>
-  <audio id="soundtrack" src="./assets/snowlight.mp3" preload="auto" autoplay loop></audio>
+  <audio id="soundtrack" src="./assets/snowlight.mp3" preload="none" loop></audio>
 </body>
 </html>

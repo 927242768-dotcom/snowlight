@@ -33,7 +33,7 @@ body {
   min-width: 280px;
 }
 
-button, input {
+button {
   font: inherit;
 }
 
@@ -43,7 +43,7 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-button:focus-visible, input:focus-visible {
+button:focus-visible {
   outline: 2px solid #fff0b8;
   outline-offset: 4px;
 }
@@ -379,7 +379,7 @@ body.has-fallback-letter::before {
   isolation: isolate;
   display: flow-root;
   min-height: 100%;
-  padding: clamp(28px, 5.5vh, 43px) clamp(23px, 7vw, 44px) 23px;
+  padding: clamp(28px, 5.5vh, 43px) clamp(23px, 7vw, 44px) 34px;
   background:
     repeating-linear-gradient(113deg, #6e4a2604 0 1px, transparent 1px 4px),
     radial-gradient(ellipse at 48% 19%, #fffaf0 0%, transparent 69%),
@@ -450,7 +450,7 @@ body.has-fallback-letter::before {
 
 .close-letter span::after { transform: rotate(-45deg); }
 
-.letter-dialog button:focus-visible, .letter-dialog input:focus-visible {
+.letter-dialog button:focus-visible {
   outline-color: #8d572c;
   outline-offset: 2px;
 }
@@ -459,9 +459,9 @@ body.has-fallback-letter::before {
   margin: 17px 0 19px;
   color: #38291d;
   font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
-  font-size: clamp(1.4rem, 6.5vw, 1.86rem);
+  font-size: clamp(1.2rem, 5.9vw, 1.86rem);
   font-weight: 700;
-  letter-spacing: .1em;
+  letter-spacing: .06em;
 }
 
 .letter-body p {
@@ -507,9 +507,7 @@ body.has-fallback-letter::before {
 
 .letter-actions {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
 }
 
 .letter-actions button {
@@ -521,36 +519,6 @@ body.has-fallback-letter::before {
   color: #694126;
   font-size: .875rem;
   transition: background .2s ease, transform .2s ease;
-}
-
-.letter-actions .letter-primary {
-  border-color: #71472a;
-  background: #71472a;
-  color: #fff6e6;
-}
-
-.letter-status {
-  min-height: 20px;
-  margin: 10px 0 0;
-  color: #744b2d;
-  font-size: .875rem;
-}
-
-.copy-fallback {
-  display: grid;
-  gap: 5px;
-  margin-top: 12px;
-  color: #694126;
-  font-size: .875rem;
-}
-
-.copy-fallback input {
-  width: 100%;
-  padding: 6px 8px;
-  border: 1px solid #a77a51aa;
-  border-radius: 7px;
-  background: #fff8e9;
-  color: #482d19;
 }
 
 .toast {
@@ -612,8 +580,7 @@ body.has-fallback-letter::before {
   .round-control:hover { color: #fff0ce; border-color: #e7c98f75; }
   .gift-button:hover { filter: brightness(1.08); box-shadow: 0 8px 35px #d4a75864; }
   .close-letter:hover { background: #93704921; }
-  .letter-secondary:hover { background: #9e73571a; }
-  .letter-actions .letter-primary:hover { background: #865633; }
+  .letter-actions button:hover { background: #9e73571a; }
 }
 
 @media (prefers-reduced-motion: reduce) {
