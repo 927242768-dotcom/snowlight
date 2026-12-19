@@ -38,23 +38,36 @@
   }
 
   function startMusicIfPaused() {
-    if (music.paused) playMusic();
+    if (music.autoplay && music.paused) playMusic();
+  }
+
+  function startWeChatMusic() {
+    startMusicIfPaused();
+    const bridge = window.WeixinJSBridge;
+    if (!music.autoplay || !music.paused || typeof bridge?.invoke !== "function") return;
+
+    try {
+      // 在微信的原生回调中重新请求播放。
+      bridge.invoke("getNetworkType", {}, startMusicIfPaused);
+    } catch {
+      // 微信接口不可用时，仍可通过页面交互播放。
+    }
   }
 
   function stopAutomaticMusic() {
+    music.autoplay = false;
     document.removeEventListener("click", startMusicIfPaused);
-    document.removeEventListener("WeixinJSBridgeReady", startMusicIfPaused);
+    document.removeEventListener("WeixinJSBridgeReady", startWeChatMusic);
   }
 
   music.addEventListener("play", syncMusic);
   music.addEventListener("pause", syncMusic);
   music.addEventListener("ended", syncMusic);
   music.addEventListener("playing", stopAutomaticMusic, { once: true });
-  document.addEventListener("WeixinJSBridgeReady", startMusicIfPaused, { once: true });
+  document.addEventListener("WeixinJSBridgeReady", startWeChatMusic, { once: true });
   document.addEventListener("click", startMusicIfPaused);
   musicButton.addEventListener("click", () => {
     stopAutomaticMusic();
-    music.autoplay = false;
     if (music.paused) {
       playMusic(true);
     } else {
@@ -62,7 +75,7 @@
     }
   });
   syncMusic();
-  startMusicIfPaused();
+  startWeChatMusic();
 
   try {
     scene = new window.WinterScene(stage, greeting, sceneGift);
